@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề 11 – Kiểm Tra HKI Vật Lí 11 (2025 - 2026)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --err: #dc2626;
+      --err-bg: #fef2f2;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .container { max-width: 980px; margin: 18px auto 60px; padding: 0 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .score-banner {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+    .score-banner.show { display: block; }
+    .section-title {
+      font-size: 1.15rem;
+      margin: 22px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .q-head { font-size: 1rem; margin-bottom: 12px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .svg-wrap {
+      margin: 10px 0 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .svg-wrap svg { max-width: 100%; height: auto; }
+    .opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .opt-label:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .opt-label.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 600; }
+    .opt-label.wrong { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+    .stmt-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .stmt-table th, .stmt-table td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    .stmt-table th { background: #f8fafc; font-size: 0.86rem; }
+    .stmt-choice { display: flex; gap: 10px; align-items: center; justify-content: center; white-space: nowrap; }
+    .p3-input-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .p3-input {
+      width: 220px;
+      max-width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .unit-tag { font-weight: 700; color: var(--muted); }
+    .explain-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      overflow-x: auto;
+    }
+    .explain-box.ok { background: var(--ok-bg); border: 1px solid #bbf7d0; color: #14532d; }
+    .explain-box.err { background: var(--err-bg); border: 1px solid #fecaca; color: #7f1d1d; }
+    .mistake-chip {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      ⚡ Đề 11 – Kiểm Tra HKI Vật Lí 11 (2025 - 2026)
+      <span class="badge" id="newTestBadge">Đề mới #1 (∞)</span>
+    </div>
+    <div class="actions">
+      <button class="btn" id="newTestBtn">🔄 Đề mới (∞)</button>
+      <button class="btn" id="origTestBtn">📄 Đề gốc</button>
+      <button class="btn" id="shuffleBtn">🔀 Đảo đề</button>
+      <button class="btn btn-primary" id="submitBtn">✅ Nộp bài</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="all">Tất cả (18 + 4 + 6 câu)</button>
+      <button class="tab-btn" data-tab="p1">Phần I: 18 câu nhiều lựa chọn</button>
+      <button class="tab-btn" data-tab="p2">Phần II: 4 câu Đúng / Sai</button>
+      <button class="tab-btn" data-tab="p3">Phần III: 6 câu trả lời ngắn</button>
+    </div>
+
+    <div class="score-banner" id="scoreBanner"></div>
+    <div id="partIContainer"></div>
+    <div id="partIIContainer"></div>
+    <div id="partIIIContainer"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      // ===== TIỆN ÍCH =====
+      const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const shuffleArray = (arr) => {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      const formatVi = (num, dec = 2) => {
+        if (typeof num !== "number" || Number.isNaN(num)) return String(num);
+        return Number(num.toFixed(dec)).toString().replace(".", ",");
+      };
+      const parseViNumber = (val) => {
+        if (val === null || val === undefined) return NaN;
+        const cleaned = String(val).trim().replace(",", ".");
+        if (!cleaned) return NaN;
+        return Number(cleaned);
+      };
+      const showToast = (msg) => {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2200);
+      };
+
+      function makeUniqueOptions(correctText, distractors) {
+        const set = new Set([String(correctText).trim()]);
+        for (const d of distractors) {
+          const s = String(d).trim();
+          if (s && !s.includes("NaN") && !s.includes("undefined") && !set.has(s)) set.add(s);
+          if (set.size === 4) break;
+        }
+        let k = 1;
+        while (set.size < 4) { set.add(`${correctText} (${k})`); k++; }
+        const opts = shuffleArray([...set]);
+        return { options: opts, correctIndex: opts.indexOf(String(correctText).trim()) };
+      }
+
+      // ===== HÌNH VẼ SVG =====
+      function svgQ2_xt(A = 4, T = 4) {
+        const q = T / 4;
+        return `<svg viewBox="0 0 420 170" width="400" xmlns="http://www.w3.org/2000/svg">
+          <line x1="45" y1="85" x2="390" y2="85" stroke="#334155" stroke-width="1.5"/>
+          <line x1="60" y1="150" x2="60" y2="20" stroke="#334155" stroke-width="1.5"/>
+          <text x="394" y="89" font-size="12" font-weight="bold">t (s)</text>
+          <text x="32" y="18" font-size="12" font-weight="bold">x (cm)</text>
+          <line x1="55" y1="35" x2="360" y2="35" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+          <line x1="55" y1="135" x2="360" y2="135" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+          <text x="40" y="39" font-size="11">${A}</text>
+          <text x="42" y="89" font-size="11">0</text>
+          <text x="34" y="139" font-size="11">-${A}</text>
+          <path d="M60,85 Q95,185 130,85 T200,85 T270,85 T340,85" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="90" y="102" font-size="11">${formatVi(q, 2)}</text>
+          <text x="125" y="102" font-size="11">${formatVi(2*q, 2)}</text>
+          <text x="160" y="102" font-size="11">${formatVi(3*q, 2)}</text>
+          <text x="195" y="102" font-size="11">${formatVi(T, 2)}</text>
+        </svg>`;
+      }
+
+      function svgQ8_resonance(f0 = 2) {
+        return `<svg viewBox="0 0 420 180" width="400" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="145" x2="380" y2="145" stroke="#334155" stroke-width="1.5"/>
+          <line x1="50" y1="145" x2="50" y2="20" stroke="#334155" stroke-width="1.5"/>
+          <text x="382" y="149" font-size="12" font-weight="bold">f (Hz)</text>
+          <text x="18" y="18" font-size="12" font-weight="bold">A (cm)</text>
+          <path d="M50,142 Q125,138 150,120 Q175,30 190,28 Q205,30 230,120 Q260,138 350,142" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <line x1="190" y1="28" x2="190" y2="145" stroke="#475569" stroke-dasharray="4,3"/>
+          <circle cx="190" cy="28" r="3.5" fill="#dc2626"/>
+          <text x="186" y="162" font-size="11" font-weight="bold">${formatVi(f0, 1)}</text>
+          <text x="112" y="162" font-size="11">${formatVi(f0*0.5, 1)}</text>
+          <text x="262" y="162" font-size="11">${formatVi(f0*1.5, 1)}</text>
+          <text x="155" y="22" font-size="11" fill="#dc2626" font-weight="bold">Cộng hưởng</text>
+        </svg>`;
+      }
+
+      function svgP3Q3_wave(T = 1, A = 5) {
+        const q = T / 4;
+        return `<svg viewBox="0 0 420 155" width="400" xmlns="http://www.w3.org/2000/svg">
+          <line x1="45" y1="78" x2="370" y2="78" stroke="#334155" stroke-width="1.5"/>
+          <line x1="55" y1="138" x2="55" y2="18" stroke="#334155" stroke-width="1.5"/>
+          <text x="320" y="96" font-size="11" font-weight="bold">Thời gian (s)</text>
+          <text x="10" y="22" font-size="11" font-weight="bold">Li độ (cm)</text>
+          <path d="M55,78 Q95,-2 135,78 T215,78" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="40" y="42" font-size="11">${A}</text>
+          <text x="36" y="122" font-size="11">-${A}</text>
+          <text x="86" y="94" font-size="10">${formatVi(q, 2)}</text>
+          <text x="128" y="94" font-size="10">${formatVi(2*q, 2)}</text>
+          <text x="166" y="94" font-size="10">${formatVi(3*q, 2)}</text>
+          <text x="208" y="94" font-size="10">${formatVi(T, 2)}</text>
+        </svg>`;
+      }
+
+      // ===== SINH ĐỀ 11 (ĐỦ 18 + 4 + 6 CÂU) =====
+      function buildPartI(isOrig = false) {
+        const q2A = isOrig ? 4 : pickRandom([4, 5, 6, 8]);
+        const q2T = isOrig ? 4 : pickRandom([2, 4, 8]);
+        const q3A = isOrig ? 10 : pickRandom([6, 8, 10, 12, 15]);
+        const q4A = isOrig ? 6 : pickRandom([4, 5, 6, 8]);
+        const q4w = isOrig ? 4 : pickRandom([2, 4, 5, 6]);
+        const q4t = isOrig ? 10 : pickRandom([2, 4, 5, 10]);
+        const q8m_g = isOrig ? 250 : pickRandom([200, 250, 400, 500]);
+        const q8f0 = isOrig ? 2 : pickRandom([1, 2, 2.5]);
+        const q8k = Math.round((q8m_g / 1000) * Math.pow(2 * Math.PI * q8f0, 2));
+        const q12w = isOrig ? 4 : pickRandom([2, 4, 6, 8]);
+        const q12c = isOrig ? 0.04 : pickRandom([0.02, 0.04, 0.05]);
+        const q12v = Math.round(q12w / q12c);
+        const q14f_MHz = isOrig ? 850 : pickRandom([600, 750, 850, 900, 1000]);
+        const q14lam = Number((300 / q14f_MHz).toFixed(2));
+        const q18L = isOrig ? 1.2 : pickRandom([0.8, 1.2, 1.6, 2.0]);
+        const q18k = isOrig ? 4 : pickRandom([2, 3, 4, 5]);
+        const q18lam = Number(((2 * q18L) / q18k).toFixed(2));
+
+        return [
+          {
+            id: "I-1", num: 1, topic: "Dao động điều hòa",
+            text: "Chọn phát biểu <b>sai</b> khi nói về dao động điều hòa:",
+            ...makeUniqueOptions(
+              "Vận tốc và gia tốc luôn ngược pha.",
+              [
+                "Vận tốc luôn trễ pha $\\frac{\\pi}{2}$ so với gia tốc.",
+                "Vận tốc luôn sớm pha $\\frac{\\pi}{2}$ so với li độ.",
+                "Gia tốc ngược pha so với li độ."
+              ]
+            ),
+            explanation: "Vận tốc trễ pha $\\frac{\\pi}{2}$ so với gia tốc (vuông pha), không phải ngược pha."
+          },
+          {
+            id: "I-2", num: 2, topic: "Đồ thị x-t",
+            svg: svgQ2_xt(q2A, q2T),
+            text: "Một vật dao động điều hòa có đồ thị như hình vẽ. Chọn câu đúng.",
+            ...makeUniqueOptions(
+              `chu kì dao động là ${q2T} s`,
+              [
+                `biên độ dao động của vật là -${q2A} cm`,
+                `tần số dao động là ${formatVi(q2T / 2, 1)} Hz`,
+                `pha ban đầu của vật là $-\\frac{\\pi}{2}$`
+              ]
+            ),
+            explanation: `Từ đồ thị, một chu kì dao động toàn phần hết $T = ${q2T}\\text{ s}$.`
+          },
+          {
+            id: "I-3", num: 3, topic: "Phương trình dao động",
+            text: `Vật dao động điều hòa theo phương trình $x = ${q3A}\\cos(10\\pi t - \\frac{\\pi}{6})\\text{ (cm; s)}$ thì biên độ dao động của vật là:`,
+            ...makeUniqueOptions(`${q3A} cm`, [`${q3A / 2} cm`, `-${q3A} cm`, `-${q3A / 2} cm`]),
+            explanation: `So sánh $x = A\\cos(\\omega t + \\varphi)$ ta được biên độ $A = ${q3A}\\text{ cm}$.`
+          },
+          {
+            id: "I-4", num: 4, topic: "Vận tốc",
+            text: `Một chất điểm dao động điều hòa với phương trình $x = ${q4A}\\cos(${q4w}\\pi t)\\text{ (cm)}$, $t$ tính bằng giây (s). Vận tốc của chất điểm tại thời điểm $t = ${q4t}\\text{ s}$ là:`,
+            ...makeUniqueOptions("0", [`-${formatVi(q4A * q4w * Math.PI, 2)} cm/s`, `${formatVi(q4A * q4w * Math.PI, 2)} cm/s`, `${formatVi(q4A * q4w * 2.5, 2)} cm/s`]),
+            explanation: `$v = -${q4A * q4w}\\pi \\sin(${q4w}\\pi t)$. Thay $t = ${q4t}\\text{ s}$, ta có $\\sin(${q4w * q4t}\\pi) = 0 \\Rightarrow v = 0$.`
+          },
+          {
+            id: "I-5", num: 5, topic: "Năng lượng",
+            text: "Khi nói về năng lượng của một vật dao động điều hòa, phát biểu nào sau đây là đúng?",
+            ...makeUniqueOptions(
+              "Thế năng của vật đạt cực đại khi vật ở vị trí biên.",
+              [
+                "Thế năng và động năng của vật được bảo toàn trong quá trình dao động.",
+                "Cơ năng của vật biến thiên tuần hoàn theo thời gian.",
+                "Động năng của vật đạt cực đại khi vật ở vị trí biên."
+              ]
+            ),
+            explanation: "Ở vị trí biên ($x = \\pm A$), thế năng $W_t = \\frac{1}{2}kA^2$ đạt cực đại."
+          },
+          {
+            id: "I-6", num: 6, topic: "Dao động tắt dần",
+            text: "Một vật dao động tắt dần có đại lượng nào sau đây giảm liên tục theo thời gian?",
+            ...makeUniqueOptions("biên độ và năng lượng.", ["biên độ và gia tốc.", "li độ và tốc độ.", "biên độ và tốc độ."]),
+            explanation: "Dao động tắt dần có biên độ và cơ năng (năng lượng) giảm dần theo thời gian."
+          },
+          {
+            id: "I-7", num: 7, topic: "Dao động cưỡng bức",
+            text: "Một hệ loa phát nhạc hoạt động nhờ màng loa dao động theo tín hiệu dòng điện xoay chiều. Màng loa đang thực hiện:",
+            ...makeUniqueOptions("dao động cưỡng bức.", ["dao động tự do.", "dao động tắt dần.", "dao động điều hòa đơn giản."]),
+            explanation: "Màng loa chịu tác dụng của ngoại lực tuần hoàn từ dòng điện xoay chiều nên là dao động cưỡng bức."
+          },
+          {
+            id: "I-8", num: 8, topic: "Cộng hưởng",
+            svg: svgQ8_resonance(q8f0),
+            text: `Một con lắc lò xo gồm vật $m = ${q8m_g}\\text{ g}$ và lò xo độ cứng $k$, chịu ngoại lực $F = F_0\\cos(2\\pi f t)$. Từ đồ thị cộng hưởng $A-f$, giá trị $k$ gần nhất với:`,
+            ...makeUniqueOptions(`${q8k} N/m`, [`${Math.round(q8k * 0.6)} N/m`, `${Math.round(q8k * 1.4)} N/m`, `${Math.round(q8k * 2.2)} N/m`]),
+            explanation: `Cộng hưởng xảy ra tại $f_0 = ${formatVi(q8f0, 1)}\\text{ Hz}$. Từ $f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}} \\Rightarrow k = m(2\\pi f_0)^2 \\approx ${q8k}\\text{ N/m}$.`
+          },
+          {
+            id: "I-9", num: 9, topic: "Sóng cơ",
+            text: "Tiếng trống trường khi lan truyền trong không khí là:",
+            ...makeUniqueOptions("sóng dọc", ["sóng ngang", "siêu âm", "sóng điện từ"]),
+            explanation: "Âm thanh truyền trong chất khí luôn là sóng dọc."
+          },
+          {
+            id: "I-10", num: 10, topic: "Truyền âm",
+            text: "Một sóng siêu âm lan truyền từ nước ra không khí, tốc độ truyền sóng:",
+            ...makeUniqueOptions("giảm", ["tăng", "tăng hoặc giảm tùy nhiệt độ của nước", "không đổi"]),
+            explanation: "Tốc độ truyền âm: $v_{\\text{rắn}} > v_{\\text{lỏng}} > v_{\\text{khí}}$, nên từ nước ra không khí tốc độ giảm."
+          },
+          {
+            id: "I-11", num: 11, topic: "Bản chất sóng",
+            text: "Trên mặt nước đủ rộng có nguồn điểm dao động điều hòa theo phương thẳng đứng. Thả một nút chai nhỏ nổi trên mặt nước nơi có sóng truyền qua thì nút chai:",
+            ...makeUniqueOptions("sẽ dao động tại chỗ theo phương thẳng đứng.", ["sẽ bị sóng cuốn ra xa nguồn.", "sẽ dịch chuyển lại gần nguồn.", "sẽ dao động theo phương nằm ngang."]),
+            explanation: "Sóng truyền năng lượng, không truyền phần tử vật chất; nút chai chỉ dao động tại chỗ."
+          },
+          {
+            id: "I-12", num: 12, topic: "Phương trình sóng",
+            text: `Một sóng ngang có phương trình $u = 6\\cos(${q12w}\\pi t - ${formatVi(q12c, 2)}\\pi x)\\text{ (cm)}$ ($x$ tính bằng cm, $t$ tính bằng s). Tốc độ truyền sóng có giá trị là:`,
+            ...makeUniqueOptions(`${q12v} cm/s`, [`${q12v / 10} cm/s`, `${q12v / 10} m/s`, `${q12v} m/s`]),
+            explanation: `$$v = \\frac{\\omega}{k} = \\frac{${q12w}\\pi}{${formatVi(q12c, 2)}\\pi} = ${q12v}\\text{ cm/s}$$`
+          },
+          {
+            id: "I-13", num: 13, topic: "Sóng điện từ 4G",
+            text: "Một trạm phát di động 4G phát tín hiệu đẳng hướng theo hình cầu. Đại lượng nào sau đây <b>giảm theo tỉ lệ nghịch với bình phương khoảng cách</b> từ trạm phát?",
+            ...makeUniqueOptions("Cường độ sóng tại điểm thu", ["Tần số của sóng vô tuyến", "Bước sóng của tín hiệu 4G", "Tốc độ truyền của sóng điện từ"]),
+            explanation: `$$I = \\frac{P}{4\\pi r^2} \\propto \\frac{1}{r^2}$$`
+          },
+          {
+            id: "I-14", num: 14, topic: "Bước sóng 4G",
+            text: `Trạm phát di động 4G phát tín hiệu có tần số $f = ${q14f_MHz}\\text{ MHz}$. Bước sóng $\\lambda$ của tín hiệu là:`,
+            ...makeUniqueOptions(`${formatVi(q14lam, 2)} m`, [`${formatVi(q14lam * 0.55, 2)} m`, `${formatVi(q14lam * 0.75, 2)} m`, `${formatVi(q14lam * 0.65, 2)} m`]),
+            explanation: `$$\\lambda = \\frac{c}{f} = \\frac{3 \\cdot 10^8}{${q14f_MHz} \\cdot 10^6} \\approx ${formatVi(q14lam, 2)}\\text{ m}$$`
+          },
+          {
+            id: "I-15", num: 15, topic: "Tia X",
+            text: "Trong y học, tia X dùng để chụp điện, chẩn đoán bệnh. Ứng dụng trên của tia X dựa vào tính chất:",
+            ...makeUniqueOptions("đâm xuyên và làm đen kính ảnh.", ["đâm xuyên và phát quang.", "phát quang và tác dụng lên kính ảnh.", "đâm xuyên và tác dụng sinh lý."]),
+            explanation: "Tia X có khả năng đâm xuyên mạnh và làm đen kính ảnh (tác dụng lên phim ảnh)."
+          },
+          {
+            id: "I-16", num: 16, topic: "Giao thoa sóng",
+            text: "Phát biểu nào sau đây là <b>không đúng</b>? Hiện tượng giao thoa sóng chỉ xảy ra khi hai sóng được tạo ra từ hai tâm sóng có đặc điểm sau:",
+            ...makeUniqueOptions("cùng tần số, ngược pha.", ["cùng tần số, cùng pha.", "cùng tần số, lệch pha nhau góc không đổi.", "cùng biên độ, cùng pha."]),
+            explanation: "Theo cách hỏi gốc của Đề 11, hai nguồn kết hợp chuẩn là cùng tần số và cùng pha / lệch pha không đổi."
+          },
+          {
+            id: "I-17", num: 17, topic: "Sóng dừng",
+            text: "Tại sao trên dây có hai đầu cố định dễ hình thành sóng dừng?",
+            ...makeUniqueOptions(
+              "Vì sóng phản xạ tại hai đầu cố định ngược chiều và cùng tần số với sóng tới.",
+              [
+                "Vì dây hấp thụ toàn bộ năng lượng sóng.",
+                "Vì hai đầu dây luôn dao động mạnh.",
+                "Vì dây không có sự phản xạ sóng."
+              ]
+            ),
+            explanation: "Sóng tới và sóng phản xạ tại hai đầu cố định giao thoa tạo thành sóng dừng."
+          },
+          {
+            id: "I-18", num: 18, topic: "Sóng dừng",
+            text: `Một dây đàn hồi dài $${formatVi(q18L, 1)}\\text{ m}$, hai đầu cố định. Trên dây hình thành sóng dừng có ${q18k} bụng sóng. Bước sóng của sóng trên dây là:`,
+            ...makeUniqueOptions(`${formatVi(q18lam, 2)} m`, [`${formatVi(q18lam / 2, 2)} m`, `${formatVi(q18lam * 2, 2)} m`, `${formatVi(q18lam * 4, 2)} m`]),
+            explanation: `$$\\ell = k\\frac{\\lambda}{2} \\Rightarrow \\lambda = \\frac{2\\ell}{k} = \\frac{2 \\cdot ${formatVi(q18L, 1)}}{${q18k}} = ${formatVi(q18lam, 2)}\\text{ m}$$`
+          }
+        ];
+      }
+
+      function buildPartII(isOrig = false) {
+        const q1A = isOrig ? 6 : pickRandom([4, 5, 6, 8]);
+        const q1w = isOrig ? 8 : pickRandom([4, 8, 10]);
+        const q1T = Number((2 / q1w).toFixed(2));
+        const q2m = isOrig ? 20 : pickRandom([10, 20, 25]);
+        const q2A = isOrig ? 0.5 : pickRandom([0.4, 0.5]);
+        const q2T = isOrig ? 2 : pickRandom([2, 4]);
+        const q2E = Math.round(0.5 * q2m * Math.pow((2 * Math.PI) / q2T, 2) * q2A * q2A);
+
+        return [
+          {
+            id: "II-1", num: 1, topic: "Cánh tay robot",
+            text: `Một cánh tay robot dao động theo phương trình: $x = ${q1A}\\cos(${q1w}\\pi t + \\frac{\\pi}{6})\\text{ (cm)}$.`,
+            stmts: [
+              { label: "a", text: `Biên độ dao động của cánh tay robot là ${q1A} cm.`, ans: true, exp: `Biên độ $A = ${q1A}\\text{ cm}$.` },
+              { label: "b", text: `Chu kỳ dao động của cánh tay robot là ${formatVi(q1T, 2)} s.`, ans: true, exp: `$T = \\frac{2\\pi}{${q1w}\\pi} = ${formatVi(q1T, 2)}\\text{ s}$.` },
+              { label: "c", text: `Tốc độ cực đại của cánh tay là ${q1A * q1w}\\pi\\text{ m/s}.`, ans: false, exp: `Đơn vị đúng là **cm/s** (${q1A * q1w}\\pi\\text{ cm/s}), không phải m/s.` },
+              { label: "d", text: `Tại $t = 0,1\\text{ s}$, cánh tay đang chuyển động theo chiều dương.`, ans: false, exp: `Tại $t = 0,1\\text{ s}$, pha dao động nằm ở góc phần tư thứ 2 ($\\sin\\alpha > 0$) nên $v < 0$ (chiều âm).` }
+            ]
+          },
+          {
+            id: "II-2", num: 2, topic: "Xích đu",
+            text: `Một trẻ em ngồi trên xích đu có tổng khối lượng $m = ${q2m}\\text{ kg}$, biên độ $A = ${formatVi(q2A, 1)}\\text{ m}$, chu kỳ $T = ${q2T}\\text{ s}$. Lấy $\\pi^2 = 10$.`,
+            stmts: [
+              { label: "a", text: `Năng lượng toàn phần làm tròn đến chữ số hàng đơn vị bằng $E = ${q2E}\\text{ J}$.`, ans: true, exp: `$E = \\frac{1}{2}m\\omega^2 A^2 = ${q2E}\\text{ J}$.` },
+              { label: "b", text: `Khi đi từ biên về vị trí cân bằng thế năng tăng, động năng giảm.`, ans: false, exp: `Đi từ biên về VTCB thì thế năng giảm, động năng tăng.` },
+              { label: "c", text: `Khi đi qua vị trí cân bằng, thế năng là ${q2E} J.`, ans: false, exp: `Tại VTCB, thế năng bằng 0.` },
+              { label: "d", text: `Tại li độ $x = ${formatVi(q2A / 2, 2)}\\text{ m}$, động năng chiếm 75% năng lượng toàn phần.`, ans: true, exp: `$W_t = \\frac{1}{4}W \\Rightarrow W_{\\text{đ}} = \\frac{3}{4}W = 75\\%W$.` }
+            ]
+          },
+          {
+            id: "II-3", num: 3, topic: "Sóng mặt hồ",
+            text: "Thuyền thực hiện mỗi dao động trong thời gian 2 s và tạo ra một ngọn sóng cao 15 cm so với mặt hồ yên lặng. Ngọn sóng truyền tới bờ cách thuyền 8 m sau 5 s. Coi năng lượng sóng không giảm.",
+            stmts: [
+              { label: "a", text: "Bước sóng là quãng đường sóng truyền được trong 1 chu kì dao động.", ans: true, exp: "Đúng theo định nghĩa bước sóng." },
+              { label: "b", text: "Tốc độ lan truyền của sóng 4 m/s.", ans: false, exp: "$v = \\frac{s}{t} = \\frac{8}{5} = 1,6\\text{ m/s}$." },
+              { label: "c", text: "Bước sóng bằng 10 m.", ans: false, exp: "$\\lambda = v \\cdot T = 1,6 \\cdot 2 = 3,2\\text{ m}$." },
+              { label: "d", text: "Tốc độ dao động cực đại của một phần tử có sóng truyền qua $15\\pi\\text{ cm/s}$.", ans: true, exp: "$v_{\\max} = \\omega A = \\frac{2\\pi}{2} \\cdot 15 = 15\\pi\\text{ cm/s}$." }
+            ]
+          },
+          {
+            id: "II-4", num: 4, topic: "Giao thoa mặt nước",
+            text: "Hai nguồn sóng A, B luôn dao động cùng pha, cùng tần số $f = 20\\text{ Hz}$ cách nhau 27 cm trên mặt nước. Tại M trên mặt nước cách hai nguồn lần lượt 12,5 cm và 25,5 cm sóng có biên độ cực đại. Giữa M và trung trực của AB có 3 dãy cực đại khác.",
+            stmts: [
+              { label: "a", text: "Những điểm thuộc đường trung trực của đoạn nối hai nguồn là những điểm đứng yên không dao động.", ans: false, exp: "Hai nguồn cùng pha nên đường trung trực là cực đại (dao động mạnh nhất)." },
+              { label: "b", text: "Tốc độ truyền sóng là 65 cm/s.", ans: true, exp: "$\\Delta d = 4\\lambda = 13\\text{ cm} \\Rightarrow \\lambda = 3,25\\text{ cm} \\Rightarrow v = \\lambda f = 65\\text{ cm/s}$." },
+              { label: "c", text: "Giữa M và trung trực có 4 cực tiểu.", ans: true, exp: "Giữa cực đại bậc 0 và bậc 4 có 4 cực tiểu ($k = 0,5; 1,5; 2,5; 3,5$)." },
+              { label: "d", text: "Giữa AB có 15 dãy hyperbol cực đại.", ans: false, exp: "$-\\frac{27}{3,25} < k < \\frac{27}{3,25} \\Rightarrow -8,3 < k < 8,3$ (17 dãy)." }
+            ]
+          }
+        ];
+      }
+
+      function buildPartIII(isOrig = false) {
+        const L1 = isOrig ? 36 : pickRandom([24, 30, 36, 40, 48]);
+        const A1 = Number(((L1 / 2) / 100).toFixed(2));
+        const t1 = isOrig ? 2.2 : pickRandom([1.2, 2.2, 3.2]);
+        const t2 = isOrig ? 2.9 : Number((t1 + 0.7).toFixed(1));
+        const v3 = isOrig ? 50 : pickRandom([40, 50, 60, 80]);
+        const T3 = isOrig ? 1 : pickRandom([0.5, 1, 2]);
+        const lam3_m = Number(((v3 * T3) / 100).toFixed(2));
+        const v4 = isOrig ? 0.2 : pickRandom([0.2, 0.4, 0.5]);
+        const T4 = isOrig ? 12.5 : pickRandom([10, 12.5, 20]);
+        const d4 = Number(((v4 * T4) / 2).toFixed(2));
+        const a5 = isOrig ? 0.4 : pickRandom([0.4, 0.5, 0.8]);
+        const D5 = isOrig ? 1.2 : pickRandom([1.2, 1.5, 2.0]);
+        const lam5 = isOrig ? 650 : pickRandom([500, 600, 650]);
+        const i5 = Number((((lam5 / 1000) * D5) / a5).toFixed(2));
+        const L6 = isOrig ? 0.58 : pickRandom([0.5, 0.58, 0.8]);
+        const v6 = isOrig ? 440 : pickRandom([360, 440, 500]);
+        const f6 = Math.round(v6 / (2 * L6));
+
+        return [
+          {
+            id: "III-1", num: 1, topic: "Biên độ pít-tông",
+            text: `Pít-tông của một động cơ đốt trong dao động trên một quỹ đạo thẳng dài ${L1} cm. Xác định biên độ dao động (tính bằng m) của pít-tông (làm tròn đến hàng phần trăm).`,
+            answer: A1, unit: "m", tol: 0.01,
+            explanation: `$$A = \\frac{L}{2} = \\frac{${L1}}{2} = ${L1 / 2}\\text{ cm} = ${formatVi(A1, 2)}\\text{ m}$$`
+          },
+          {
+            id: "III-2", num: 2, topic: "Đếm lần qua VTCB",
+            text: `Một chất điểm dao động điều hòa có vận tốc bằng 0 tại hai thời điểm liên tiếp là $t_1 = ${formatVi(t1, 1)}\\text{ s}$ và $t_2 = ${formatVi(t2, 1)}\\text{ s}$. Tính từ thời điểm ban đầu đến thời điểm $t_2$, chất điểm đã đi qua vị trí cân bằng mấy lần?`,
+            answer: 4, unit: "lần", tol: 0.1,
+            explanation: `$\\frac{T}{2} = t_2 - t_1 = 0,7\\text{ s} \\Rightarrow T = 1,4\\text{ s}$. Khoảng thời gian $t_2 = 2,9\\text{ s} > 2T$ nên vật đã qua VTCB **4 lần**.`
+          },
+          {
+            id: "III-3", num: 3, topic: "Đồ thị sóng",
+            svg: svgP3Q3_wave(T3, 5),
+            text: `Hình vẽ là đồ thị li độ – thời gian của một sóng hình sin. Biết tốc độ truyền sóng là ${v3} cm/s. Tính bước sóng theo đơn vị m (làm tròn đến 1 chữ số thập phân).`,
+            answer: lam3_m, unit: "m", tol: 0.05,
+            explanation: `Từ đồ thị: $T = ${formatVi(T3, 1)}\\text{ s}$. $$\\lambda = v \\cdot T = ${v3} \\cdot ${formatVi(T3, 1)} = ${v3 * T3}\\text{ cm} = ${formatVi(lam3_m, 2)}\\text{ m}$$`
+          },
+          {
+            id: "III-4", num: 4, topic: "Ngược pha",
+            text: `Một sóng ngang truyền trên sợi dây đàn hồi rất dài với tốc độ ${formatVi(v4, 1)} m/s, chu kỳ ${formatVi(T4, 1)} s. Khoảng cách gần nhau nhất giữa hai điểm dao động ngược pha là bao nhiêu m?`,
+            answer: d4, unit: "m", tol: 0.02,
+            explanation: `$$\\lambda = vT = ${formatVi(v4 * T4, 2)}\\text{ m} \\Rightarrow d_{\\min} = \\frac{\\lambda}{2} = ${formatVi(d4, 2)}\\text{ m}$$`
+          },
+          {
+            id: "III-5", num: 5, topic: "Giao thoa Y-âng",
+            text: `Trong thí nghiệm Y-âng, biết $a = ${formatVi(a5, 1)}\\text{ mm}$; $D = ${formatVi(D5, 1)}\\text{ m}$; $\\lambda = ${lam5}\\text{ nm}$. Khoảng cách giữa 2 vân sáng liên tiếp trên màn là bao nhiêu mm?`,
+            answer: i5, unit: "mm", tol: 0.02,
+            explanation: `$$i = \\frac{\\lambda D}{a} = \\frac{${formatVi(lam5 / 1000, 3)} \\cdot ${formatVi(D5, 1)}}{${formatVi(a5, 1)}} = ${formatVi(i5, 2)}\\text{ mm}$$`
+          },
+          {
+            id: "III-6", num: 6, topic: "Âm cơ bản dây đàn",
+            text: `Một dây đàn violin dài ${formatVi(L6, 2)} m có tốc độ truyền sóng là ${v6} m/s. Khi gảy, dây phát ra âm cơ bản. Tính tần số âm cơ bản (làm tròn đến hàng đơn vị).`,
+            answer: f6, unit: "Hz", tol: 1,
+            explanation: `$$f_1 = \\frac{v}{2\\ell} = \\frac{${v6}}{2 \\cdot ${formatVi(L6, 2)}} \\approx ${f6}\\text{ Hz}$$`
+          }
+        ];
+      }
+
+      // ===== TRẠNG THÁI & RENDER =====
+      const state = { p1: [], p2: [], p3: [], ans1: {}, ans2: {}, ans3: {}, submitted: false, testCount: 0, tab: "all" };
+
+      function loadTest(isOrig = false, isInitial = false) {
+        state.p1 = buildPartI(isOrig);
+        state.p2 = buildPartII(isOrig);
+        state.p3 = buildPartIII(isOrig);
+        state.ans1 = {};
+        state.ans2 = {};
+        state.ans3 = {};
+        state.submitted = false;
+        state.testCount = isOrig ? 1 : state.testCount + 1;
+        document.getElementById("newTestBadge").textContent = isOrig ? "Đề gốc #11" : `Đề mới #${state.testCount} (∞)`;
+        const banner = document.getElementById("scoreBanner");
+        banner.classList.remove("show");
+        banner.innerHTML = "";
+        renderAll();
+        if (!isInitial) showToast(isOrig ? "Đã khôi phục Đề gốc 11 (18 + 4 + 6 câu)" : `Đã tạo Đề mới #${state.testCount} (không giới hạn)`);
+      }
+
+      function shuffleCurrent() {
+        state.p1 = shuffleArray(state.p1);
+        state.p2 = shuffleArray(state.p2);
+        state.p3 = shuffleArray(state.p3);
+        state.submitted = false;
+        document.getElementById("scoreBanner").classList.remove("show");
+        renderAll();
+        showToast("Đã đảo thứ tự câu hỏi!");
+      }
+
+      function gradeAll() {
+        state.submitted = true;
+        let ok1 = 0, ok2 = 0, tot2 = 0, ok3 = 0;
+        state.p1.forEach((q) => { if (state.ans1[q.id] === q.correctIndex) ok1++; });
+        state.p2.forEach((q) => {
+          q.stmts.forEach((s) => {
+            tot2++;
+            if (state.ans2[`${q.id}_${s.label}`] === s.ans) ok2++;
+          });
+        });
+        state.p3.forEach((q) => {
+          const v = parseViNumber(state.ans3[q.id]);
+          if (!Number.isNaN(v) && Math.abs(v - q.answer) <= q.tol) ok3++;
+        });
+        const banner = document.getElementById("scoreBanner");
+        banner.innerHTML = `<b>Kết quả bài làm Đề 11:</b>
+          Phần I: <b>${ok1}/${state.p1.length}</b> câu đúng |
+          Phần II: <b>${ok2}/${tot2}</b> mệnh đề đúng |
+          Phần III: <b>${ok3}/${state.p3.length}</b> câu đúng.`;
+        banner.classList.add("show");
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderMath() {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function renderAll() {
+        const c1 = document.getElementById("partIContainer");
+        const c2 = document.getElementById("partIIContainer");
+        const c3 = document.getElementById("partIIIContainer");
+        const show1 = state.tab === "all" || state.tab === "p1";
+        const show2 = state.tab === "all" || state.tab === "p2";
+        const show3 = state.tab === "all" || state.tab === "p3";
+        const letters = ["A", "B", "C", "D"];
+
+        c1.innerHTML = show1 ? `<h2 class="section-title">Phần I. Câu trắc nghiệm nhiều lựa chọn (${state.p1.length} câu)</h2>` +
+          state.p1.map((q, idx) => {
+            const chosen = state.ans1[q.id];
+            const isOk = chosen === q.correctIndex;
+            const optsHtml = q.options.map((opt, oi) => {
+              let cls = "opt-label";
+              if (state.submitted) {
+                if (oi === q.correctIndex) cls += " correct";
+                else if (oi === chosen) cls += " wrong";
+              }
+              return `<label class="${cls}">
+                <input type="radio" name="p1_${q.id}" data-q="${q.id}" value="${oi}" ${chosen === oi ? "checked" : ""} ${state.submitted ? "disabled" : ""} />
+                <span><b>${letters[oi]}.</b> ${opt}</span>
+              </label>`;
+            }).join("");
+            const svgHtml = q.svg ? `<div class="svg-wrap">${q.svg}</div>` : "";
+            const expHtml = state.submitted ? `<div class="explain-box ${isOk ? "ok" : "err"}">
+              <b>${isOk ? "Chính xác!" : `Đáp án đúng: ${letters[q.correctIndex]}.`}</b>
+              <div>${q.explanation}</div>
+            </div>` : "";
+            return `<div class="q-card">
+              <div class="q-head"><span class="tag">${q.topic}</span><b>Câu ${idx + 1}:</b> ${q.text}</div>
+              ${svgHtml}
+              <div class="opts-grid">${optsHtml}</div>
+              ${expHtml}
+            </div>`;
+          }).join("") : "";
+
+        c2.innerHTML = show2 ? `<h2 class="section-title">Phần II. Câu trắc nghiệm Đúng / Sai (${state.p2.length} câu)</h2>` +
+          state.p2.map((q, idx) => {
+            const rows = q.stmts.map((s) => {
+              const key = `${q.id}_${s.label}`;
+              const val = state.ans2[key];
+              const isOk = state.submitted && val === s.ans;
+              const expLine = state.submitted ? `<div style="margin-top:4px;font-size:0.86rem;color:${isOk ? "#166534" : "#991b1b"}">
+                <b>${s.ans ? "Đúng" : "Sai"}:</b> ${s.exp}
+              </div>` : "";
+              return `<tr>
+                <td><b>${s.label})</b> ${s.text}${expLine}</td>
+                <td style="width:120px;">
+                  <div class="stmt-choice">
+                    <label><input type="radio" name="p2_${key}" data-k="${key}" value="true" ${val === true ? "checked" : ""} ${state.submitted ? "disabled" : ""} /> Đ</label>
+                    <label><input type="radio" name="p2_${key}" data-k="${key}" value="false" ${val === false ? "checked" : ""} ${state.submitted ? "disabled" : ""} /> S</label>
+                  </div>
+                </td>
+              </tr>`;
+            }).join("");
+            return `<div class="q-card">
+              <div class="q-head"><span class="tag">${q.topic}</span><b>Câu ${idx + 1}:</b> ${q.text}</div>
+              <table class="stmt-table">
+                <thead><tr><th>Mệnh đề</th><th style="text-align:center;">Chọn</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+          }).join("") : "";
+
+        c3.innerHTML = show3 ? `<h2 class="section-title">Phần III. Câu trắc nghiệm trả lời ngắn (${state.p3.length} câu)</h2>` +
+          state.p3.map((q, idx) => {
+            const raw = state.ans3[q.id] ?? "";
+            const num = parseViNumber(raw);
+            const isOk = state.submitted && !Number.isNaN(num) && Math.abs(num - q.answer) <= q.tol;
+            const svgHtml = q.svg ? `<div class="svg-wrap">${q.svg}</div>` : "";
+            const expHtml = state.submitted ? `<div class="explain-box ${isOk ? "ok" : "err"}">
+              <b>${isOk ? "Chính xác!" : `Chưa đúng — Đáp án đúng: ${formatVi(q.answer, 4)} ${q.unit}`}</b>
+              <div>${q.explanation}</div>
+            </div>` : "";
+            return `<div class="q-card">
+              <div class="q-head"><span class="tag">${q.topic}</span><b>Câu ${idx + 1}:</b> ${q.text}</div>
+              ${svgHtml}
+              <div class="p3-input-row">
+                <input type="text" class="p3-input" data-p3="${q.id}" value="${raw}" placeholder="Nhập kết quả (dùng , hoặc .)" ${state.submitted ? "disabled" : ""} />
+                <span class="unit-tag">${q.unit}</span>
+              </div>
+              ${expHtml}
+            </div>`;
+          }).join("") : "";
+
+        c1.querySelectorAll('input[type="radio"]').forEach((r) => {
+          r.addEventListener("change", (e) => { state.ans1[e.target.dataset.q] = Number(e.target.value); });
+        });
+        c2.querySelectorAll('input[type="radio"]').forEach((r) => {
+          r.addEventListener("change", (e) => { state.ans2[e.target.dataset.k] = e.target.value === "true"; });
+        });
+        c3.querySelectorAll(".p3-input").forEach((inp) => {
+          inp.addEventListener("input", (e) => { state.ans3[e.target.dataset.p3] = e.target.value; });
+        });
+
+        renderMath();
+      }
+
+      document.getElementById("newTestBtn").addEventListener("click", () => loadTest(false, false));
+      document.getElementById("origTestBtn").addEventListener("click", () => loadTest(true, false));
+      document.getElementById("shuffleBtn").addEventListener("click", shuffleCurrent);
+      document.getElementById("submitBtn").addEventListener("click", gradeAll);
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          state.tab = b.dataset.tab;
+          renderAll();
+        });
+      });
+
+      window.addEventListener("DOMContentLoaded", () => loadTest(true, true));
+    })();
+  </script>
+</body>
+</html>
